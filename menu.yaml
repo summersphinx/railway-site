@@ -12,6 +12,7 @@ styling:
       gitlab: text-[#fc6d27]! p-0 text-2xl self-center
       discord: text-[#7289da]! p-0 text-2xl self-center
       itch: text-[#fa5c5c]! p-0 text-2xl self-center
+      aoc: text-[#efef7b]! p-0 text-2xl self-center
   link:
     props: none
     style: none
@@ -88,6 +89,14 @@ header:
       tooltip: Itch.io
       props: ext_link
       style: ext_link/itch
+
+  - btn:
+      icon: fa-solid fa-code
+      link: https://gitlab.com/summersphinx/AdventOfCode
+      tab: true
+      tooltip: Advent of Code (My Solutions)
+      props: ext_link
+      style: ext_link/aoc
 
 footer:
 
