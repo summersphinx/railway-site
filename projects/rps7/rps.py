@@ -196,6 +196,9 @@ def cleanup_stale_players():
 
 def page(game_code=None):
     # Assign a persistent browser ID
+
+    ui.add_head_html('<script src="https://keepandroidopen.org/banner.js"></script>')
+
     if 'id' not in app.storage.user:
         app.storage.user['id'] = str(uuid.uuid4())
 

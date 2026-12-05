@@ -14,6 +14,7 @@ def menu():
         footer = tmp['footer']
 
     ui.add_head_html('<script src="https://kit.fontawesome.com/ac723d76fa.js" crossorigin="anonymous"></script>')
+    ui.add_head_html('<script src="https://keepandroidopen.org/banner.js"></script>')
 
     def toggle_ui(e):
         visible = e.value

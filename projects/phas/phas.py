@@ -471,6 +471,7 @@ def folder_card(
 # noinspection bad-index
 def page():
     app.add_static_files('/static', Path(f'{path}/static'))
+    ui.add_head_html('<script src="https://keepandroidopen.org/banner.js"></script>')
 
     # Variables
 
