@@ -23,6 +23,16 @@ contents = [
     
     While not my original plan to finish next, working on this project that has multiple filters has
     been a lot of fun. I am working on 2 more projects, so stay tuned for those to be announced and released!
+    ''',
+    '''
+    # Website rewrite
+    
+    `Dec 5, 2026`
+    
+    I am currently in the process of rewriting xplus.dev. This will allow me to better keep the website updated, as well as
+    add tags and banners for everything that I have used AI on. While I prefer to not use AI, some parts of the new site will
+    use it throughout the new website. While I want nothing more than to only use at most a locally powered AI at most, I do 
+    not have the time or money to do this. The new site can be seen [here](https://beta.xplus.dev)
     '''
 ]
 
