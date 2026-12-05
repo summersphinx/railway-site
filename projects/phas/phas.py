@@ -469,9 +469,9 @@ def folder_card(
 
 
 # noinspection bad-index
-def page():
+async def page():
     app.add_static_files('/static', Path(f'{path}/static'))
-    ui.add_head_html('<script src="https://keepandroidopen.org/banner.js"></script>')
+
 
     # Variables
 
@@ -978,7 +978,8 @@ def page():
         </style>
         ''')
 
-    with ui.header():
+    with ui.header().props("id=phas-header"):
+
 
         ui.button('Evidence', on_click=lambda: evidence_drawer.toggle(), icon='rule').props(
             'color=amber-7 flat rounded dense').classes('ghost !text-md')
@@ -1153,3 +1154,10 @@ def page():
     build_ev_tests()
     handle_evidence()
     ui.keyboard(on_key=on_key, repeating=False, ignore=['input', 'textarea'])
+
+    await ui.context.client.connected()
+    ui.run_javascript('''
+            const s = document.createElement('script');
+            s.src = 'https://keepandroidopen.org/banner.js?size=mini&id=phas-header';
+            document.body.appendChild(s);
+        ''')

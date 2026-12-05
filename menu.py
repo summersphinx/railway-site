@@ -1,5 +1,6 @@
 from nicegui import ui
 from pathlib import Path
+import asyncio
 
 import yaml
 
@@ -29,7 +30,7 @@ def menu():
     with hide_ui:
         ui.tooltip('Hide UI').classes('text-lg')
 
-    with ui.header().classes('bg-slate-900/90 rounded-xl border-2 mt-2 bg max-sm:hidden justify-self-center ui-transition'):
+    with ui.header().classes('bg-slate-900/90 rounded-xl border-2 mt-2 bg max-sm:hidden justify-self-center ui-transition').props("id=xplus-header"):
         for item in header:
             t = list(item.keys())[0]
             if t == 'btn':
@@ -56,6 +57,16 @@ def menu():
                         ui.image(item[t]['img']).classes('w-24 object-scale-down! m-0 p-0')
                 if item[t].get('icon', None):
                     btn.set_icon(item[t]['icon'])
+
+    asyncio.wait_for(
+    ui.run_javascript('''
+                const s = document.createElement('script');
+                s.src = 'https://keepandroidopen.org/banner.js?size=mini&id=xplus-header';
+                document.body.appendChild(s);
+            '''),
+        timeout=30
+    )
+
 
 
 def footer():
